@@ -445,7 +445,7 @@ describe('CareerOS Application Intelligence API Suite (Phase 11G — Batch 3)', 
 
       // User A requests overview with malicious query ?userId=<User B's ID>
       const resA = await request(app)
-        .get(`/api/intelligence/applications/overview?userId=${userB._id}`)
+        .get(`/api/intelligence/applications/overview?userId=${userB._id}&referenceDate=${FIXED_REF_DATE.toISOString()}`)
         .set('Authorization', `Bearer ${tokenA}`);
 
       expect(resA.status).toBe(200);
@@ -455,7 +455,7 @@ describe('CareerOS Application Intelligence API Suite (Phase 11G — Batch 3)', 
 
       // User B requests overview
       const resB = await request(app)
-        .get('/api/intelligence/applications/overview')
+        .get(`/api/intelligence/applications/overview?referenceDate=${FIXED_REF_DATE.toISOString()}`)
         .set('Authorization', `Bearer ${tokenB}`);
 
       expect(resB.status).toBe(200);

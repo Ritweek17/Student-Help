@@ -35,8 +35,10 @@ cp server/.env.example server/.env
 ```
 
 ### 4. Run Tests & Lint
+The server tests supply their own local configuration. You can skip step 3 for tests. The database suites start an in-memory replica set.
+
 ```bash
-npm test                # Full Vitest suite (33 files, 698 tests)
+npm test                # Full Vitest suite
 npm run lint            # Oxlint / ESLint check
 npm run build           # Vite production bundle build
 npm run verify:phase10a # Security & reliability gate

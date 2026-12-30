@@ -213,3 +213,10 @@ describe('Phase 10E — Environment & Production Configuration Test Suite', () =
     });
   });
 });
+
+describe('Vitest configuration', () => {
+  it('loads the server configuration with a local test database before setup runs', () => {
+    expect(process.env.NODE_ENV).toBe('test');
+    expect(env.mongodbUri).toBe('mongodb://127.0.0.1:27017/careeros_test');
+  });
+});
